@@ -1,0 +1,23 @@
+{
+  "config": {
+    "density_file": "E:\\Moho\\all_code_for_github2\\considermare\\GRAILCrustalThicknessArchive\\GRAILCrustalThicknessArchive\\Data\\grain_density_310.sh",
+    "grid_step_deg": 1.0,
+    "gtol": 0.05,
+    "lmax": 310,
+    "mantle_rho_kgm3": 3400.0,
+    "mare_file": "E:\\Moho\\all_code_for_github2\\considermare\\Grid_mare_Du_Te40.txt",
+    "max_iter": 20,
+    "mu": 1e-10,
+    "obs_height_m": 30000.0,
+    "porosity": 0.1,
+    "reference_depth_m": 35000.0
+  },
+  "config_sha256": "dd35e35065f92d48f2f2e078c77b0f2e43cc4d47cc7dc07556c52ed85ab486ab",
+  "model_valid": true,
+  "outputs": [
+    "result.nc",
+    "residual.nc",
+    "other_data.pkl"
+  ],
+  "run_id": "global_rho3400_D35000_p0p10"
+}

@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "environment": {
+    "python": "3.11.15",
+    "python_executable": "/opt/miniconda3/envs/geoenv/bin/python",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "harmonica": "v0.7.0",
+    "boule": "v0.6.0",
+    "numpy": "2.4.4"
+  },
+  "configuration": {
+    "grid_size": 30,
+    "grid_spacing_deg": 1.0,
+    "positive_relief_km": 25.0,
+    "negative_relief_km": 22.0,
+    "true_surface_min_km": -21.885869208591075,
+    "true_surface_max_km": 24.799382988366393,
+    "true_surface_peak_to_peak_km": 46.685252196957464,
+    "noise_std_mgal": 0.2,
+    "seed": 20261012,
+    "mu": 0.0,
+    "max_iter": 15,
+    "gtol": 1e-05,
+    "test_points": 40
+  },
+  "metrics": {
+    "initial_gravity_rms_mgal": 95.08626670437084,
+    "final_gravity_rms_mgal": 0.18720467001033483,
+    "gravity_rms_reduction_percent": 99.80312123243584,
+    "model_rmse_m": 128.1856867089192,
+    "model_mae_m": 100.16590432302418,
+    "model_correlation": 0.9998190411604667,
+    "held_out_gravity_rmse_mgal": 0.21593065728487112,
+    "accepted_iterations": 15,
+    "inversion_forward_calls": 16,
+    "inversion_forward_seconds": 0.3519521239650203,
+    "total_seconds": 2.5210827919945586
+  },
+  "checks": {
+    "all_outputs_finite": true,
+    "gravity_rms_reduced": true,
+    "accepted_rms_nonincreasing": true,
+    "positive_model_correlation": true,
+    "model_rmse_below_1_km": true
+  },
+  "interpretation": "Synthetic same-physics recovery test only; passing does not establish uniqueness or freedom from systematic error in lunar data."
+}

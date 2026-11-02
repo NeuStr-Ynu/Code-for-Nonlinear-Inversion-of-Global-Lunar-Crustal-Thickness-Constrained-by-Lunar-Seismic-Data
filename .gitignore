@@ -1,0 +1,36 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.claude/
+.mplconfig*/
+*.log
+
+# Generated inversion products and caches
+**/cache/
+**/precomputed/
+**/runs/
+**/outputs/
+**/output/
+**/figures/generated/
+**/ensemble_results*/
+**/oat_results/
+**/global_mu_results/runs/
+**/global_mu_results/preprocessed/
+
+# Large archives and machine-local results
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.bak
+*.backup
+
+# Third-party data staged locally
+GRAILCrustalThicknessArchive/
+kim2025_models/
