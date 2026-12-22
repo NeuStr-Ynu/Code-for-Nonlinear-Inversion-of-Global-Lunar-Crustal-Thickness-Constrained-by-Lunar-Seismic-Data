@@ -102,7 +102,7 @@ def build_target_grid(ba_xr, test=True, region=(0, 359.99999, -90, 90)):
     return lon, lat
 
 
-def _to_grid(da, lat_new, lon_new,is_lon360):
+def _to_grid(da, lat_new, lon_new, is_lon360=None):
     da2 = da.sortby("lat")
     lon0360 = np.mod(da2.lon.values.astype(float), 360.0)
     da2 = da2.assign_coords(lon=lon0360).sortby("lon")
@@ -171,13 +171,12 @@ def apply_lateral_density_correction(
     density_xr_sub,
     obs_height,
     crust_thick,
-    porosity,
+    porosity=None,
 ):
     """
-    按 density_crust.ipynb 方法扣除月壳横向密度变化：
-    1) density_anomaly = density - weighted_mean(density)
-    2) density_anomaly_eff = density_anomaly * (1 - porosity)
-    3) 体层: surface=R-crust_thick, reference=R
+    扣除月壳横向密度变化的重力效应。
+    density_xr_sub 是已考虑孔隙度的月壳体密度（kg/m³）。
+    porosity 仅为兼容旧调用保留，不再用于缩放密度异常。
     """
     lon = ba_xr_sub.lon.values.astype(float)
     lat = ba_xr_sub.lat.values.astype(float)
@@ -185,8 +184,7 @@ def apply_lateral_density_correction(
     r_moon = bl.Moon2015.mean_radius
 
     weights = np.cos(np.deg2rad(density_xr_sub.lat))
-    density_anomaly_xr = density_xr_sub - density_xr_sub.weighted(weights).mean(("lat", "lon"))
-    density_anomaly_eff = density_anomaly_xr * (1 - porosity)
+    density_anomaly_eff = density_xr_sub - density_xr_sub.weighted(weights).mean(("lat", "lon"))
 
     surface = (r_moon - crust_thick) * np.ones_like(density_anomaly_eff.values)
     reference = r_moon * np.ones_like(density_anomaly_eff.values)
@@ -264,7 +262,6 @@ def build_input_signal(
         density_xr_sub=density_xr_sub,
         obs_height=obs_height,
         crust_thick=crust_thick,
-        porosity=porosity,
     )
 
     return {
